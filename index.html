@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIBE CITY RP — بوابة المدينة الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #06080f;
+            --bg-surface: #0e131f;
+            --bg-card: #141b2b;
+            --bg-card-hover: #1b2438;
+            --primary: #8b5cf6;
+            --primary-dark: #6d28d9;
+            --cyan: #06b6d4;
+            --gold: #f59e0b;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg-dark); color: var(--text); line-height: 1.6; padding-bottom: 95px; overflow-x: hidden; }
+
+        /* الهيدر */
+        header {
+            background: rgba(14, 19, 31, 0.94);
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 500;
+            padding: 14px 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
+            display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: #fff;
+        }
+        .brand-name { font-size: 20px; font-weight: 900; }
+        .brand-name span { color: var(--cyan); }
+        .player-tag {
+            background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.4);
+            padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 800; color: #e2e8f0; cursor: pointer;
+        }
+
+        /* بانر حفظ الاسم */
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 22px;
+            padding: 20px; margin: 18px auto 0; max-width: 600px; text-align: center;
+        }
+        .welcome-row { display: flex; gap: 8px; margin-top: 12px; }
+        .welcome-row input {
+            flex: 1; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border);
+            background: #070a11; color: #fff; font-size: 15px;
+        }
+
+        /* الأزرار */
+        .btn {
+            padding: 12px 22px; border-radius: 14px; border: none; font-weight: 800; font-size: 14px;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            text-decoration: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #fff; }
+        .btn-glass { background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: #fff; }
+        .btn-success { background: var(--green); color: #fff; }
+        .btn-danger { background: var(--red); color: #fff; }
+
+        /* الهيرو */
+        .hero { padding: 35px 5% 25px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .hero-pill {
+            display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 6px 16px;
+            border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 16px;
+        }
+        .pulse-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
+        .hero h1 { font-size: clamp(28px, 6vw, 48px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+        .hero h1 span { background: linear-gradient(90deg, #a78bfa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+        .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 480px; margin: 22px auto 0; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+        .stat-val { font-size: 26px; font-weight: 900; }
+        .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+        /* الحاوية والبطاقات */
+        .container { max-width: 1150px; margin: 0 auto; padding: 24px 5%; }
+        .sec-title { font-size: 23px; font-weight: 900; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+
+        .f-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
+            padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .f-icon {
+            width: 50px; height: 50px; border-radius: 15px; background: rgba(139, 92, 246, 0.15);
+            display: flex; align-items: center; justify-content: center; font-size: 25px; margin-bottom: 12px;
+        }
+        .f-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .f-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+
+        /* تبويبات القوانين الاحترافية */
+        .rules-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+        .r-tab {
+            padding: 10px 18px; border-radius: 14px; border: 1px solid var(--border);
+            background: var(--bg-card); color: var(--muted); font-weight: 800; font-size: 13px;
+            cursor: pointer; white-space: nowrap;
+        }
+        .r-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .rules-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; }
+        .rule-item { padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+        .rule-item:last-child { border-bottom: none; }
+        .rule-num {
+            background: rgba(139, 92, 246, 0.22); color: #c4b5fd; width: 28px; height: 28px;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0;
+        }
+
+        /* الشريط السفلي الثابت */
+        .bottom-dock {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(14, 19, 31, 0.98);
+            border-top: 1px solid rgba(139, 92, 246, 0.45);
+            z-index: 900; padding: 8px 10px;
+            display: flex; justify-content: space-around; align-items: center;
+        }
+        .dock-item {
+            background: transparent; border: none; color: var(--muted);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px; font-size: 11px; font-weight: 800; cursor: pointer; padding: 6px 10px;
+            border-radius: 14px; flex: 1; text-decoration: none;
+        }
+        .dock-item.active { color: #fff; background: rgba(139, 92, 246, 0.22); }
+        .dock-item .d-ico { font-size: 20px; }
+
+        /* قائمة خيارات الأدمن المنبثقة */
+        #admin-drawer {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+            z-index: 2000; align-items: flex-end; justify-content: center;
+        }
+        #admin-drawer.open { display: flex; }
+        .drawer-sheet {
+            background: var(--bg-surface); border-top: 2px solid var(--primary);
+            border-radius: 28px 28px 0 0; width: 100%; max-width: 550px; padding: 24px 20px 34px;
+        }
+        .admin-role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+        .role-btn {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 18px 12px; text-align: center; color: #fff; cursor: pointer;
+        }
+        .role-btn span { font-size: 28px; display: block; margin-bottom: 6px; }
+
+        /* المودالات */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9);
+            z-index: 3000; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal.open { display: flex; }
+        .modal-box {
+            background: var(--bg-surface); border: 1px solid var(--border); border-radius: 24px;
+            width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative;
+        }
+        .close-x {
+            position: absolute; top: 16px; left: 16px; width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: none; color: #fff; font-weight: bold; cursor: pointer;
+        }
+
+        .f-group { margin-bottom: 14px; text-align: right; }
+        .f-group label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+        .f-group input, .f-group textarea, .f-group select {
+            width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--bg-dark); color: #fff; font-size: 14px;
+        }
+        .f-group textarea { min-height: 95px; resize: vertical; }
+
+        .store-photo { width: 100%; height: 175px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+        .b-wait { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+        .b-ok { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+        .b-no { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر العلوي -->
+    <header>
+        <div class="brand">
+            <div class="brand-logo">VC</div>
+            <div class="brand-name">VIBE <span>CITY</span></div>
+        </div>
+        <div class="player-tag" id="top-player-name" onclick="changeNameBox()">👤 مواطن</div>
+    </header>
+
+    <!-- 1. الصفحة الرئيسية -->
+    <div id="page-home">
+        <div class="container" style="padding-bottom: 0;">
+            <div class="welcome-banner" id="name-box">
+                <strong style="font-size: 15px;">👋 اكتب اسمك لتسجيله في التقديمات والستور:</strong>
+                <div class="welcome-row">
+                    <input type="text" id="player-name-input" placeholder="اكتب اسمك هنا...">
+                    <button type="button" class="btn btn-primary" onclick="saveMyName()">حفظ</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="hero">
+            <div class="hero-pill"><span class="pulse-dot"></span> السيرفر مفتوح الآن — حياة واقعية 100%</div>
+            <h1>ابني حياتك من الصفر في <span>VIBE CITY</span></h1>
+            <p>أقوى سيرفر رول بلاي في MTA — شرطة محترفة، إسعاف، ميكانيك، عصابات، مافيا، وشركات خاصة. قدم الآن وابدأ قصتك.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <a href="#sec-apply" class="btn btn-primary" style="padding: 14px 28px;">📝 التقديمات المتاحة</a>
+                <a href="https://discord.gg/JecSksr2vj" target="_blank" class="btn btn-cyan" style="padding: 14px 28px;">💬 ديسكورد المدينة</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-val" style="color: var(--cyan);">148</div>
+                    <div class="stat-lbl">لاعب متصل الآن</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" style="color: var(--green);">23</div>
+                    <div class="stat-lbl">مقبولين النهاردة</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التقديمات -->
+        <section id="sec-apply" class="container">
+            <h2 class="sec-title">📋 اختر القسم للتقديم</h2>
+            <div class="grid-cards" id="factions-container"></div>
+        </section>
+
+        <!-- قسم القوانين المطور (عامة + شرطة + إسعاف + ميكانيك) -->
+        <section id="sec-rules" class="container">
+            <h2 class="sec-title">📜 قوانين مدينة VIBE CITY</h2>
+            <div class="rules-tabs">
+                <button type="button" class="r-tab active" id="rtab-general" onclick="showRulesTab('general')">🏙️ قوانين المدينة</button>
+                <button type="button" class="r-tab" id="rtab-police" onclick="showRulesTab('police')">🚔 قوانين الشرطة</button>
+                <button type="button" class="r-tab" id="rtab-ems" onclick="showRulesTab('ems')">🚑 قوانين الإسعاف</button>
+                <button type="button" class="r-tab" id="rtab-mechanic" onclick="showRulesTab('mechanic')">🔧 قوانين الميكانيك</button>
+            </div>
+            <div class="rules-box" id="rules-content-box"></div>
+        </section>
+    </div>
+
+    <!-- 2. صفحة الستور -->
+    <div id="page-store" style="display: none;">
+        <section class="container">
+            <h2 class="sec-title">🛒 ستور VIBE CITY</h2>
+            <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 6px;">
+                <button type="button" class="btn btn-primary" onclick="filterStore('all')">الكل</button>
+                <button type="button" class="btn btn-glass" onclick="filterStore('car')">🚗 عربيات</button>
+                <button type="button" class="btn btn-glass" onclick="filterStore('house')">🏠 بيوت</button>
+                <button type="button" class="btn btn-glass" onclick="filterStore('shop')">🏪 محلات</button>
+            </div>
+            <div class="grid-cards" id="store-container"></div>
+        </section>
+    </div>
+
+    <!-- 3. صفحة لوحة الأدمن -->
+    <div id="page-admin" style="display: none;">
+        <section class="container">
+            <div class="f-card" style="margin-bottom: 20px; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 id="admin-title" style="font-size: 20px; color: #c4b5fd;">لوحة الإدارة</h2>
+                    <p style="font-size: 12px; color: var(--muted);">إدارة الطلبات وإرسال الإشعارات للديسكورد</p>
+                </div>
+                <button type="button" class="btn btn-danger" onclick="exitAdmin()">خروج</button>
+            </div>
+
+            <!-- ربط البوت / الويب هوك -->
+            <div class="f-card" style="margin-bottom: 20px; border-color: rgba(6, 182, 212, 0.4);">
+                <h3 style="color: var(--cyan); font-size: 16px;">🔗 رابط إرسال الإشعارات (Webhook أو البوت)</h3>
+                <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">الصق رابط Discord Webhook للشات هنا ليصل كل تقديم فوراً:</p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <input type="text" id="webhook-input" placeholder="https://discord.com/api/webhooks/..." style="flex: 1; min-width: 220px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff;">
+                    <button type="button" class="btn btn-cyan" onclick="saveWebhook()">حفظ</button>
+                </div>
+            </div>
+
+            <!-- قفل وفتح التقديمات -->
+            <div class="f-card" style="margin-bottom: 20px;">
+                <h3 style="font-size: 16px; margin-bottom: 12px;">🔒 قفل وفتح التقديمات</h3>
+                <div id="admin-toggles" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+            </div>
+
+            <!-- إضافة للستور (أدمن عام فقط) -->
+            <div id="admin-add-store" class="f-card" style="margin-bottom: 20px; display: none;">
+                <h3 style="font-size: 16px; margin-bottom: 12px;">➕ إضافة منتج جديد للستور</h3>
+                <div class="grid-cards">
+                    <input type="text" id="st-name" placeholder="اسم المنتج" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                    <select id="st-type" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                        <option value="car">عربية</option>
+                        <option value="house">بيت</option>
+                        <option value="shop">محل</option>
+                    </select>
+                    <input type="text" id="st-price" placeholder="السعر" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                    <input type="text" id="st-extra" placeholder="السرعة / الموقع" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                    <input type="text" id="st-img" placeholder="رابط الصورة (URL)" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                    <input type="text" id="st-desc" placeholder="الوصف" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">
+                </div>
+                <button type="button" class="btn btn-success" style="margin-top: 12px;" onclick="publishStoreItem()">نشر المنتج</button>
+            </div>
+
+            <!-- قائمة التقديمات -->
+            <div class="f-card">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+                    <input type="text" id="search-apps" onkeyup="renderAdminApps()" placeholder="🔍 بحث بالاسم أو الديسكورد..." style="flex: 1; min-width: 200px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff;">
+                    <select id="filter-apps" onchange="renderAdminApps()" style="padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff;">
+                        <option value="all">الكل</option>
+                        <option value="pending">🟡 المنتظرين</option>
+                        <option value="accepted">🟢 المقبولين</option>
+                        <option value="rejected">🔴 المرفوضين</option>
+                    </select>
+                </div>
+                <div id="apps-list-container"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- الشريط السفلي الثابت -->
+    <nav class="bottom-dock">
+        <button type="button" class="dock-item active" id="dock-home" onclick="goTab('home')">
+            <span class="d-ico">🏠</span>
+            <span>الرئيسية</span>
+        </button>
+        <button type="button" class="dock-item" id="dock-store" onclick="goTab('store')">
+            <span class="d-ico">🛒</span>
+            <span>الستور</span>
+        </button>
+        <a href="https://discord.gg/JecSksr2vj" target="_blank" class="dock-item">
+            <span class="d-ico">💬</span>
+            <span>الديسكورد</span>
+        </a>
+        <button type="button" class="dock-item" id="dock-admin" onclick="openAdminDrawer()">
+            <span class="d-ico">🛡️</span>
+            <span>دخول الأدمن</span>
+        </button>
+    </nav>
+
+    <!-- قائمة خيارات دخول الأدمن المنبثقة -->
+    <div id="admin-drawer" onclick="if(event.target===this) closeAdminDrawer()">
+        <div class="drawer-sheet">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 18px; font-weight: 900;">🛡️ اختر لوحة الإدارة</h3>
+                <button type="button" class="btn btn-glass" style="padding: 6px 12px;" onclick="closeAdminDrawer()">✕</button>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">اختر قسمك للدخول (الباسورد الموحد: 15920)</p>
+            <div class="admin-role-grid">
+                <div class="role-btn" onclick="selectAdminRole('general', 'أدمن عام')">
+                    <span>👑</span>
+                    <strong>أدمن عام</strong>
+                </div>
+                <div class="role-btn" onclick="selectAdminRole('police', 'أدمن شرطة')">
+                    <span>🚔</span>
+                    <strong>أدمن شرطة</strong>
+                </div>
+                <div class="role-btn" onclick="selectAdminRole('ems', 'أدمن إسعاف')">
+                    <span>🚑</span>
+                    <strong>أدمن إسعاف</strong>
+                </div>
+                <div class="role-btn" onclick="selectAdminRole('mechanic', 'أدمن ميكانيك')">
+                    <span>🔧</span>
+                    <strong>أدمن ميكانيك</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال باسورد الأدمن -->
+    <div id="modal-admin-pass" class="modal">
+        <div class="modal-box" style="max-width: 380px; text-align: center;">
+            <button type="button" class="close-x" onclick="closeModal('modal-admin-pass')">✕</button>
+            <h3 id="role-modal-title" style="margin-bottom: 16px; font-size: 20px;">🛡️ دخول الإدارة</h3>
+            <div class="f-group">
+                <input type="text" id="adm-name" placeholder="اسمك كأدمن">
+            </div>
+            <div class="f-group">
+                <input type="password" id="adm-pass" placeholder="كلمة المرور (15920)">
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="confirmAdminLogin()">دخول اللوحة</button>
+        </div>
+    </div>
+
+    <!-- مودال استمارة التقديم -->
+    <div id="modal-form" class="modal">
+        <div class="modal-box">
+            <button type="button" class="close-x" onclick="closeModal('modal-form')">✕</button>
+            <h2 id="form-modal-title" style="margin-bottom: 18px; font-size: 20px; color: #c4b5fd;"></h2>
+            <form id="app-form" onsubmit="handleAppSubmit(event)">
+                <div id="form-questions-box"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 16px;">إرسال التقديم الآن 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        var BOT_TOKEN = "MTU4NTU2Mjg5MDQwNjk4NTczMA.G3BZIN.dbHiU5cEYRHYPe5uMPJQC39hWJ_fFDro9LxiNA";
+        var DISCORD_CHANNEL_ID = "1585550466475892797";
+        var ADMIN_PASS = "15920";
+
+        var RULES_DATA = {
+            general: [
+                "ممنوع السب والشتم والعنصرية نهائياً داخل المدينة أو الديسكورد",
+                "ممنوع RDM — قتل أي لاعب بدون سبب رول بلاي مقنع",
+                "ممنوع VDM — دهس اللاعبين بالسيارة بدون سبب",
+                "ممنوع MetaGaming — استخدام معلومات من خارج اللعبة داخل الرول بلاي",
+                "ممنوع PowerGaming — القيام بأفعال مستحيلة في الواقع",
+                "احترام الشرطة والإدارة وجميع اللاعبين في كل الأوقات",
+                "ممنوع استخدام الهاكات أو الثغرات — العقوبة باند نهائي",
+                "الالتزام بالتحدث رول بلاي طوال تواجدك داخل المدينة",
+                "المخالفات تبدأ من تحذير وتصل إلى باند نهائي حسب حجم المخالفة"
+            ],
+            police: [
+                "الالتزام التام بأوامر الرتب الأعلى واحترام التسلسل القيادي",
+                "ممنوع استخدام السلاح الناري إلا في حالة الخطر المباشر على الحياة",
+                "يجب تفتيش المواطن بأسلوب رول بلاي محترم وإبلاغه بسبب الاستيقاف",
+                "ممنوع الفساد الشرطي أو تسريب أسلحة ومعدات الشرطة للعصابات",
+                "التواجد في الراديو الصوتي طوال فترة الخدمة (On Duty)",
+                "ممنوع مطاردة المجرمين داخل مناطق الآمنة إلا في حال هروبهم من مطاردة قائمة"
+            ],
+            ems: [
+                "الحياد التام — المسعف يعالج الجميع (شرطي أو مجرم) بدون انحياز",
+                "أولوية الإنقاذ دائماً للحالات الأخطر ولرجال الأمن في حال تبادل إطلاق النار",
+                "ممنوع حمل أي أسلحة نارية أو بيضاء أثناء الخدمة نهائياً",
+                "الالتزام بتمثيل الإسعافات الأولية والـ CPR بشكل واقعي قبل نقل المصاب",
+                "ممنوع بيع أو توزيع أدوات الإسعاف خارج المستشفى",
+                "الاستجابة السريعة لجميع البلاغات الطبية في أنحاء المدينة"
+            ],
+            mechanic: [
+                "الالتزام بالأسعار الرسمية المحددة من الإدارة للتصليح والتعديل",
+                "ممنوع تعديل أو تصليح أي سيارة مسروقة أو مطلوبة للشرطة",
+                "ممنوع قبول أموال غير شرعية (فلوس حرام) مقابل التعديل",
+                "التواجد داخل الورشة بزي الميكانيكي الرسمي أثناء العمل",
+                "تمثيل عملية التصليح وفحص السيارة بأسلوب رول بلاي واقعي",
+                "احترام الزبائن وعدم استغلال حاجتهم للتصليح في الطرق السريعة"
+            ]
+        };
+
+        var FORMS = {
+            whitelist: {
+                title: "تقديم دخول المدينة",
+                desc: "للحصول على تفعيل المواطن ودخول السيرفر",
+                icon: "🛂",
+                questions: [
+                    { q: "اسمك الحقيقي ؟", t: "text" },
+                    { q: "عمرك ؟", t: "text" },
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "قصة شخصيتك في المدينة (أهم سؤال) ؟", t: "textarea" },
+                    { q: "لعبت رول بلاي قبل كده ؟ فين وقد ايه ؟", t: "text" },
+                    { q: "يعني ايه RDM ؟", t: "text" },
+                    { q: "يعني ايه VDM ؟", t: "text" },
+                    { q: "يعني ايه MetaGaming ؟", t: "text" },
+                    { q: "يعني ايه PowerGaming ؟", t: "text" },
+                    { q: "لو شرطي وقفك ومعاك سلاح ممنوع هتعمل ايه ؟", t: "text" },
+                    { q: "لو حد شتمك في اللعبة هتعمل ايه ؟", t: "text" },
+                    { q: "هتلعب كام ساعة في اليوم ؟", t: "text" },
+                    { q: "ليه اخترت VIBE CITY ؟", t: "text" },
+                    { q: "عندك مايك ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في مدينة VIBE CITY، تقدر تدخل السيرفر الآن!",
+                noMsg: "للاسف تم رفض تقديمك في مدينة VIBE CITY، راجع القوانين وحاول مرة تانية."
+            },
+            police: {
+                title: "تقديم الشرطة",
+                desc: "الانضمام لقوات الأمن وحفظ النظام",
+                icon: "🚔",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "عمرك ؟", t: "text" },
+                    { q: "رتبتك في المدينة لو كنت مواطن ؟ وقد ايه بتلعب ؟", t: "text" },
+                    { q: "ليه عايز تبقى شرطي في VIBE CITY ؟", t: "text" },
+                    { q: "يعني ايه Code 10 ؟", t: "text" },
+                    { q: "يعني ايه Code 0 ؟", t: "text" },
+                    { q: "لو واحد رفض يقف في الكمين هتعمل ايه ؟", t: "text" },
+                    { q: "لو صاحبك في العصابة اتقبض عليه وانت شرطي هتعمل ايه ؟", t: "text" },
+                    { q: "لو لقيت شرطي بيضرب مواطن من غير سبب هتعمل ايه ؟", t: "text" },
+                    { q: "هتقدر تلتزم بقوانين الشرطة واوامر الرتب الاعلى ؟", t: "text" },
+                    { q: "عندك مايك وشغال ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في شرطة VIBE CITY، ادخل روم الشرطة وابدأ تدريبك",
+                noMsg: "للاسف تم رفض تقديمك في شرطة VIBE CITY، تقدر تقدم تاني بعد 7 ايام"
+            },
+            ems: {
+                title: "تقديم الإسعاف",
+                desc: "العمل كطبيب أو مسعف لإنقاذ المواطنين",
+                icon: "🚑",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "عمرك ؟", t: "text" },
+                    { q: "ليه عايز تبقى دكتور / مسعف ؟", t: "text" },
+                    { q: "لو اتنين مصابين واحد شرطي وواحد مجرم، هتعالج مين الاول ؟ وليه ؟", t: "text" },
+                    { q: "لو واحد ميت في الشارع وانت لوحدك، هتعمل ايه بالترتيب ؟", t: "text" },
+                    { q: "يعني ايه CPR ؟", t: "text" },
+                    { q: "هتقدر تستحمل ضغط الشغل في المدينة وانت بتنقذ الناس ؟", t: "text" },
+                    { q: "عندك مايك ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في اسعاف VIBE CITY، ادخل روم الاسعاف",
+                noMsg: "للاسف تم رفض تقديمك في اسعاف VIBE CITY، تقدر تقدم تاني بعد 7 ايام"
+            },
+            mechanic: {
+                title: "تقديم الميكانيكي",
+                desc: "تصليح وتعديل السيارات في ورش المدينة",
+                icon: "🔧",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "عمرك ؟", t: "text" },
+                    { q: "ليه عايز تبقى ميكانيكي ؟", t: "text" },
+                    { q: "بتعرف تعدل عربيات ؟ اشرح تعديل عملته قبل كده", t: "text" },
+                    { q: "لو واحد جابلك عربية مسروقة وقالك صلحها هتعمل ايه ؟", t: "text" },
+                    { q: "لو واحد عايز يعدل عربيته بفلوس حرام هتقبل ؟", t: "text" },
+                    { q: "هتلتزم باسعار الميكانيك اللي حاططها الادارة ؟", t: "text" },
+                    { q: "عندك مايك ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في ميكانيك VIBE CITY",
+                noMsg: "للاسف تم رفض تقديمك في ميكانيك VIBE CITY"
+            },
+            gangs: {
+                title: "تقديم العصابات",
+                desc: "الانضمام لعصابات الشوارع والسيطرة",
+                icon: "🏴‍☠️",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "اسم العصابة اللي عايز تدخلها ؟", t: "text" },
+                    { q: "ليه عايز تبقى عضو عصابة ؟", t: "text" },
+                    { q: "هتلتزم بقوانين العصابات وعدم قتل العشوائي ؟", t: "text" },
+                    { q: "لو رئيس عصابتك قالك تعمل حاجة ضد قوانين المدينة هتعمل ايه ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في عصابات VIBE CITY",
+                noMsg: "للاسف تم رفض تقديمك في العصابات"
+            },
+            mafia: {
+                title: "تقديم المافيا",
+                desc: "الدخول لعالم الجريمة المنظمة والصفقات",
+                icon: "🤵",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "ليه عايز تدخل المافيا ؟", t: "text" },
+                    { q: "هتقدر تحافظ على سرية المافيا وماتقولش معلومات لحد ؟", t: "text" },
+                    { q: "لو الشرطة مسكتك وانت شايل سلاح المافيا هتعمل ايه ؟", t: "text" }
+                ],
+                okMsg: "مبروك تم قبولك في مافيا VIBE CITY",
+                noMsg: "للاسف تم رفض تقديمك في المافيا"
+            },
+            companies: {
+                title: "تقديم الشركات",
+                desc: "تأسيس شركة عقارات أو سيارات أو مطاعم",
+                icon: "💼",
+                questions: [
+                    { q: "يوزر الديسكورد ؟", t: "text" },
+                    { q: "آي دي حسابك في الديسكورد (Discord User ID) ؟", t: "text" },
+                    { q: "اسمك في اللعبة ؟", t: "text" },
+                    { q: "اسم شركتك ؟", t: "text" },
+                    { q: "نوع شركتك ؟ (عقارات - عربيات - مطعم - غيره)", t: "text" },
+                    { q: "معاك راس مال كام في المدينة ؟", t: "text" },
+                    { q: "ايه خطة شركتك ؟", t: "textarea" }
+                ],
+                okMsg: "مبروك تم قبول طلب شركتك في VIBE CITY",
+                noMsg: "للاسف تم رفض طلب تأسيس الشركة"
+            }
+        };
+
+        var db = {
+            webhook: "",
+            openStatus: { whitelist: true, police: true, ems: true, mechanic: true, gangs: true, mafia: true, companies: true },
+            apps: [],
+            store: [
+                {
+                    id: 1, type: 'car', name: 'Nissan GTR R35', price: '1,200,000$',
+                    extra: '320 كم/س', desc: 'سيارة رياضية معدلة بالكامل جاهزة للسباقات.',
+                    img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80',
+                    sold: false, likes: 34, comments: [{ u: 'Ahmed', t: 'عربية جامدة أوي!' }]
+                },
+                {
+                    id: 2, type: 'house', name: 'فيلا فاخرة - حي الأثرياء', price: '3,500,000$',
+                    extra: '5 غرف + جراج', desc: 'فيلا بمسبح خاص وإطلالة كاملة على المدينة.',
+                    img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80',
+                    sold: false, likes: 21, comments: []
+                }
+            ]
+        };
+
+        try {
+            var s = localStorage.getItem('vibecity_pro_v3');
+            if (s) db = Object.assign(db, JSON.parse(s));
+        } catch (e) {}
+
+        var playerName = "مواطن";
+        try {
+            var savedPlayer = localStorage.getItem('vibecity_player_name');
+            if (savedPlayer) {
+                playerName = savedPlayer;
+                document.getElementById('top-player-name').innerText = "👤 " + playerName;
+                document.getElementById('name-box').style.display = 'none';
+            }
+        } catch (e) {}
+
+        var adminSession = null;
+        var pendingRole = null;
+        var currentFormKey = null;
+
+        function saveDB() {
+            try { localStorage.setItem('vibecity_pro_v3', JSON.stringify(db)); } catch (e) {}
+        }
+
+        function saveMyName() {
+            var inp = document.getElementById('player-name-input');
+            var val = inp.value.trim();
+            if (!val) {
+                alert("اكتب اسمك الأول!");
+                return;
+            }
+            playerName = val;
+            try { localStorage.setItem('vibecity_player_name', playerName); } catch (e) {}
+            document.getElementById('top-player-name').innerText = "👤 " + playerName;
+            document.getElementById('name-box').style.display = 'none';
+        }
+
+        function changeNameBox() {
+            document.getElementById('name-box').style.display = 'block';
+            document.getElementById('player-name-input').value = playerName === "مواطن" ? "" : playerName;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showRulesTab(cat) {
+            ['general', 'police', 'ems', 'mechanic'].forEach(function(k) {
+                document.getElementById('rtab-' + k).classList.toggle('active', k === cat);
+            });
+            var box = document.getElementById('rules-content-box');
+            box.innerHTML = '';
+            RULES_DATA[cat].forEach(function(rule, idx) {
+                box.innerHTML += '<div class="rule-item"><span class="rule-num">' + (idx + 1) + '</span><span>' + rule + '</span></div>';
+            });
+        }
+
+        function goTab(tab) {
+            document.getElementById('page-home').style.display = tab === 'home' ? 'block' : 'none';
+            document.getElementById('page-store').style.display = tab === 'store' ? 'block' : 'none';
+            document.getElementById('page-admin').style.display = tab === 'admin' ? 'block' : 'none';
+
+            document.getElementById('dock-home').classList.toggle('active', tab === 'home');
+            document.getElementById('dock-store').classList.toggle('active', tab === 'store');
+            document.getElementById('dock-admin').classList.toggle('active', tab === 'admin');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function buildFactions() {
+            var box = document.getElementById('factions-container');
+            box.innerHTML = '';
+            Object.keys(FORMS).forEach(function(k) {
+                var item = FORMS[k];
+                var isOpen = db.openStatus[k];
+                box.innerHTML += '<div class="f-card">' +
+                    '<div><div class="f-icon">' + item.icon + '</div>' +
+                    '<h3>' + item.title + '</h3>' +
+                    '<p>' + item.desc + '</p></div>' +
+                    '<button type="button" class="btn ' + (isOpen ? 'btn-primary' : 'btn-glass') + '" style="width:100%;" onclick="openForm('' + k + '')">' +
+                    (isOpen ? 'قدم الآن' : '🔒 مقفول حالياً') + '</button></div>';
+            });
+        }
+
+        function openForm(k) {
+            var item = FORMS[k];
+            if (!db.openStatus[k]) {
+                alert("مقفول حاليا " + item.title + "، حاول في وقت تاني");
+                return;
+            }
+            currentFormKey = k;
+            document.getElementById('form-modal-title').innerText = item.icon + " " + item.title;
+            var qBox = document.getElementById('form-questions-box');
+            qBox.innerHTML = '';
+            item.questions.forEach(function(qObj, i) {
+                var field = qObj.t === 'textarea'
+                    ? '<textarea required data-q="' + qObj.q + '" placeholder="اكتب التفاصيل هنا..."></textarea>'
+                    : '<input type="text" required data-q="' + qObj.q + '" placeholder="اكتب إجابتك هنا...">';
+                qBox.innerHTML += '<div class="f-group"><label>' + (i + 1) + '- ' + qObj.q + '</label>' + field + '</div>';
+            });
+            document.getElementById('modal-form').classList.add('open');
+        }
+
+        async function handleAppSubmit(e) {
+            e.preventDefault();
+            var inputs = document.querySelectorAll('#form-questions-box input, #form-questions-box textarea');
+            var ansList = [];
+            var dUser = playerName;
+            var dId = "";
+            var gName = playerName;
+
+            inputs.forEach(function(el) {
+                var q = el.getAttribute('data-q');
+                var a = el.value.trim();
+                ansList.push({ q: q, a: a });
+                if (q.indexOf("يوزر الديسكورد") !== -1) dUser = a;
+                if (q.indexOf("User ID") !== -1) dId = a;
+                if (q.indexOf("اسمك في اللعبة") !== -1) gName = a;
+            });
+
+            var record = {
+                id: Date.now(),
+                type: currentFormKey,
+                title: FORMS[currentFormKey].title,
+                discord: dUser,
+                discordId: dId,
+                ingame: gName,
+                answers: ansList,
+                status: 'pending',
+                by: null
+            };
+
+            db.apps.unshift(record);
+            saveDB();
+
+            var textBody = ansList.map(function(x) { return "**" + x.q + "**\n" + x.a; }).join('\n\n');
+            var mention = dId ? "<@" + dId + ">" : dUser;
+            var fullMsg = "📥 **تقديم جديد في " + record.title + "**\n👤 **المتقدم:** " + dUser + " (" + mention + ")\n🎮 **في اللعبة:** " + gName + "\n\n" + textBody.substring(0, 1500);
+
+            await pushToDiscord({ userId: dId, title: "📥 تقديم جديد: " + record.title, message: fullMsg, color: "#8b5cf6" });
+            closeModal('modal-form');
+            alert("✅ تم إرسال تقديمك بنجاح!");
+        }
+
+        function openAdminDrawer() {
+            document.getElementById('admin-drawer').classList.add('open');
+        }
+        function closeAdminDrawer() {
+            document.getElementById('admin-drawer').classList.remove('open');
+        }
+        function selectAdminRole(role, label) {
+            closeAdminDrawer();
+            pendingRole = role;
+            document.getElementById('role-modal-title').innerText = "🛡️ دخول " + label;
+            document.getElementById('adm-pass').value = "";
+            document.getElementById('modal-admin-pass').classList.add('open');
+        }
+
+        function confirmAdminLogin() {
+            var pass = document.getElementById('adm-pass').value;
+            var name = document.getElementById('adm-name').value.trim() || playerName;
+            if (pass === ADMIN_PASS) {
+                adminSession = { role: pendingRole, name: name };
+                closeModal('modal-admin-pass');
+                goTab('admin');
+                loadAdminDashboard();
+            } else {
+                alert("❌ كلمة المرور غير صحيحة!");
+            }
+        }
+
+        function exitAdmin() {
+            adminSession = null;
+            goTab('home');
+        }
+
+        function loadAdminDashboard() {
+            var names = { general: "لوحة الأدمن العام", police: "لوحة الشرطة", ems: "لوحة الإسعاف", mechanic: "لوحة الميكانيك" };
+            document.getElementById('admin-title').innerText = names[adminSession.role] + " (" + adminSession.name + ")";
+            document.getElementById('admin-add-store').style.display = adminSession.role === 'general' ? 'block' : 'none';
+            document.getElementById('webhook-input').value = db.webhook || "";
+
+            var tBox = document.getElementById('admin-toggles');
+            tBox.innerHTML = '';
+            var keys = adminSession.role === 'general' ? Object.keys(FORMS) : [adminSession.role];
+            keys.forEach(function(k) {
+                var open = db.openStatus[k];
+                tBox.innerHTML += '<button type="button" class="btn ' + (open ? 'btn-success' : 'btn-danger') + '" onclick="flipFaction('' + k + '')">' +
+                    FORMS[k].title + ': ' + (open ? 'مفتوح' : 'مقفول') + '</button>';
+            });
+            renderAdminApps();
+        }
+
+        function saveWebhook() {
+            db.webhook = document.getElementById('webhook-input').value.trim();
+            saveDB();
+            alert("✅ تم حفظ الرابط بنجاح!");
+        }
+
+        function flipFaction(k) {
+            db.openStatus[k] = !db.openStatus[k];
+            saveDB();
+            loadAdminDashboard();
+            buildFactions();
+        }
+
+        function renderAdminApps() {
+            var container = document.getElementById('apps-list-container');
+            var q = document.getElementById('search-apps').value.toLowerCase();
+            var st = document.getElementById('filter-apps').value;
+            container.innerHTML = '';
+
+            var list = db.apps.filter(function(a) {
+                if (adminSession.role !== 'general' && a.type !== adminSession.role) return false;
+                if (st !== 'all' && a.status !== st) return false;
+                if (q && a.ingame.toLowerCase().indexOf(q) === -1 && a.discord.toLowerCase().indexOf(q) === -1) return false;
+                return true;
+            });
+
+            if (list.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">لا توجد تقديمات.</p>';
+                return;
+            }
+
+            list.forEach(function(a) {
+                var bClass = a.status === 'pending' ? 'b-wait' : (a.status === 'accepted' ? 'b-ok' : 'b-no');
+                var bText = a.status === 'pending' ? 'منتظر' : (a.status === 'accepted' ? 'مقبول' : 'مرفوض');
+                var ansHtml = a.answers.map(function(x) { return '<div style="margin-bottom:8px; font-size:13px;"><strong style="color:var(--cyan);">' + x.q + '</strong><br>' + x.a + '</div>'; }).join('');
+
+                container.innerHTML += '<div style="background:var(--bg-dark); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:12px;">' +
+                    '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+                    '<div><span class="badge ' + bClass + '">' + bText + '</span> <strong>' + a.title + '</strong></div>' +
+                    '<div style="font-size:12px; color:var(--muted);">' + a.ingame + ' | ' + a.discord + ' (ID: ' + (a.discordId || '-') + ')' + (a.by ? ' | بواسطة: ' + a.by : '') + '</div></div>' +
+                    '<details style="margin-bottom:12px;"><summary style="cursor:pointer; font-size:13px; font-weight:700; color:#c4b5fd;">عرض الإجابات</summary><div style="margin-top:10px;">' + ansHtml + '</div></details>' +
+                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                    '<button type="button" class="btn btn-success" style="padding:8px 14px; font-size:12px;" onclick="setDecision(' + a.id + ', 'accepted')">✅ قبول</button>' +
+                    '<button type="button" class="btn btn-danger" style="padding:8px 14px; font-size:12px;" onclick="setDecision(' + a.id + ', 'rejected')">❌ رفض</button>' +
+                    (adminSession.role === 'general' ? '<button type="button" class="btn btn-glass" style="padding:8px 14px; font-size:12px;" onclick="removeApp(' + a.id + ')">🗑️</button>' : '') +
+                    '</div></div>';
+            });
+        }
+
+        async function setDecision(id, status) {
+            var a = db.apps.find(function(x) { return x.id === id; });
+            if (!a) return;
+            a.status = status;
+            a.by = adminSession.name;
+            saveDB();
+            renderAdminApps();
+
+            var info = FORMS[a.type];
+            var msg = status === 'accepted' ? info.okMsg : info.noMsg;
+            var mention = a.discordId ? "<@" + a.discordId + ">" : a.discord;
+            var full = "📢 **نتيجة التقديم في VIBE CITY**\n👤 " + mention + "\n📋 **القسم:** " + a.title + "\n💬 " + msg + "\n🛡️ **بواسطة:** " + adminSession.name;
+
+            await pushToDiscord({ userId: a.discordId, title: status === 'accepted' ? "✅ تم القبول" : "❌ تم الرفض", message: full, color: status === 'accepted' ? "#10b981" : "#ef4444" });
+            alert(msg);
+        }
+
+        function removeApp(id) {
+            db.apps = db.apps.filter(function(x) { return x.id !== id; });
+            saveDB();
+            renderAdminApps();
+        }
+
+        async function pushToDiscord(data) {
+            if (!db.webhook) return;
+            try {
+                var bodyData = db.webhook.indexOf("discord.com/api/webhooks") !== -1 ? { content: data.message } : data;
+                await fetch(db.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyData) });
+            } catch (e) {}
+        }
+
+        function filterStore(cat) {
+            var box = document.getElementById('store-container');
+            box.innerHTML = '';
+            var list = cat === 'all' ? db.store : db.store.filter(function(i) { return i.type === cat; });
+            list.forEach(function(item) {
+                var cHtml = item.comments.map(function(c) { return '<div style="background:var(--bg-dark); padding:8px; border-radius:10px; font-size:12px; margin-top:6px;"><strong>' + c.u + ':</strong> ' + c.t + '</div>'; }).join('');
+                box.innerHTML += '<div class="f-card">' +
+                    '<img src="' + item.img + '" class="store-photo">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center;"><h3>' + item.name + '</h3><span class="badge b-ok">متوفر</span></div>' +
+                    '<p style="color:var(--cyan); font-weight:800; margin:4px 0;">' + item.price + ' • ' + item.extra + '</p>' +
+                    '<p>' + item.desc + '</p>' +
+                    '<div style="display:flex; gap:8px; margin-bottom:12px;">' +
+                    '<button type="button" class="btn btn-glass" onclick="likeProduct(' + item.id + ')">❤️ ' + item.likes + '</button>' +
+                    '<button type="button" class="btn btn-primary" style="flex:1;" onclick="buyProduct('' + item.name + '', '' + item.price + '')">🛒 اطلب الشراء</button></div>' +
+                    '<div>' + cHtml + '<div style="display:flex; gap:6px; margin-top:8px;">' +
+                    '<input type="text" id="c-inp-' + item.id + '" placeholder="اكتب تعليق..." style="flex:1; padding:8px; border-radius:10px; border:1px solid var(--border); background:var(--bg-dark); color:#fff;">' +
+                    '<button type="button" class="btn btn-primary" style="padding:8px 14px;" onclick="postComment(' + item.id + ')">نشر</button></div></div></div>';
+            });
+        }
+
+        function likeProduct(id) {
+            var p = db.store.find(function(x) { return x.id === id; });
+            if (p) { p.likes++; saveDB(); filterStore('all'); }
+        }
+
+        function postComment(id) {
+            var inp = document.getElementById('c-inp-' + id);
+            if (!inp.value.trim()) return;
+            var p = db.store.find(function(x) { return x.id === id; });
+            p.comments.push({ u: playerName, t: inp.value });
+            saveDB();
+            filterStore('all');
+        }
+
+        async function buyProduct(name, price) {
+            var msg = "🛒 **طلب شراء من ستور VIBE CITY**\n👤 **اللاعب:** " + playerName + "\n📦 **المنتج:** " + name + "\n💰 **السعر:** " + price;
+            await pushToDiscord({ title: "🛒 طلب شراء جديد", message: msg, color: "#06b6d4" });
+            alert("✅ تم إرسال طلب شراء (" + name + ") للإدارة!");
+        }
+
+        function publishStoreItem() {
+            var name = document.getElementById('st-name').value;
+            var type = document.getElementById('st-type').value;
+            var price = document.getElementById('st-price').value;
+            var extra = document.getElementById('st-extra').value;
+            var img = document.getElementById('st-img').value || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80';
+            var desc = document.getElementById('st-desc').value;
+            if (!name || !price) return alert("اكتب اسم المنتج والسعر!");
+            db.store.unshift({ id: Date.now(), type: type, name: name, price: price, extra: extra, desc: desc, img: img, sold: false, likes: 0, comments: [] });
+            saveDB();
+            alert("✅ تم نشر المنتج في الستور!");
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        buildFactions();
+        showRulesTab('general');
+        filterStore('all');
+    </script>
+</body>
+</html>
